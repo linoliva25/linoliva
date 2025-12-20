@@ -35,10 +35,11 @@ builder.Services.AddIdentity<User, Role>()
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowSpecificOrigin",
-        policy => policy.WithOrigins("https://softwareengineerconsultant.tech")
+        policy => policy.WithOrigins("https://linoliva.netlify.app")
                         //.WithOrigins("http://localhost:3000") // Replace with your frontend URL
                         .AllowAnyMethod()
-                        .AllowAnyHeader());
+                        .AllowAnyHeader()
+                        .AllowCredentials()); ;
 });
 
 
@@ -173,6 +174,8 @@ using (var scope = app.Services.CreateScope())
     var roleManager = services.GetRequiredService<RoleManager<Role>>();
     var userService = services.GetRequiredService<IUserService>();
     await SeedData.Initialize(services, userManager, roleManager, userService);
+    //await SeedData.Initialize(app.Services);
+
 
 
     var rolePolicyRolesService = scope.ServiceProvider.GetRequiredService<IRolePolicyRolesService>();
@@ -202,11 +205,11 @@ app.UseCors("AllowSpecificOrigin");
 
 
 // Configure the HTTP request pipeline
-if (app.Environment.IsDevelopment())
-{
+//if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("LocalPublish"))
+//{
     app.UseSwagger();
     app.UseSwaggerUI();
-}
+//}
 
 app.UseHttpsRedirection();
 app.UseRouting(); // Active le middleware de routage

@@ -19,23 +19,21 @@ namespace tech_software_engineer_consultant_int_backend.Middleware
             "/api/Activation/assign",
             "/swagger",
             "/health",
+            "/api/Product",
+
             "/api/Product/add-product",
             "/api/Product/get-list-products",
             "/api/Product/externe-get-list-products",
-            "/api/RapportJournalier/**",
+            "/api/RapportJournalier",
             "/api/Commande/Get-List-Commandes",
             "/api/Commande/get-Commande-ByID/",
-            "/api/Commande/**",
+            "/api/Commande",
             "/api/Commande/Create-Commande",
 
             "/api/Lot/add-Lot",
             "/api/Lot/Delete-Lot",
 
-            "/api/Transaction/GetTransactions",
-            "/api/Transaction/getTransactionbyRef/**",
-            "/api/Transaction/getTransactionbyRef/**",
-            "/api/Transaction/DeleteTransaction/**",
-            "/api/Transaction/getTransactionbyRef/**",
+            "/api/Transaction",
 
 
             "/api/Lot/**",
@@ -49,6 +47,7 @@ namespace tech_software_engineer_consultant_int_backend.Middleware
             "/api/BonDeSortie/get-Bon-De-Sortie-ByID/{id}",
             "/api/BonDeSortie/get-Bon-De-Sortie-ByRef/{reference}",
             "/api/Lot/get-List-Lots",
+            "/api/User",
             "/api/User/create-user",
             "/api/User/addUser",
             "/api/User/GetUsers",

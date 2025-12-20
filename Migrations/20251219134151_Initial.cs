@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace tech_software_engineer_consultant_int_backend.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMigration : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -244,11 +244,25 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                     Family = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     SubFamily = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Category = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Sub_Category = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Sub_Category = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Actif = table.Column<bool>(type: "bit", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Products", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RapportsJournalier",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RapportsJournalier", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -367,6 +381,32 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "TransactionsFinancières",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    DateTransaction = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Montant = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    RapportJournalierId = table.Column<int>(type: "int", nullable: true),
+                    Discriminator = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
+                    ProductId = table.Column<int>(type: "int", nullable: true),
+                    ProductName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UnitPrice = table.Column<decimal>(type: "decimal(18,2)", nullable: true),
+                    Quantity = table.Column<decimal>(type: "decimal(18,2)", nullable: true),
+                    PosteRecetteId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TransactionsFinancières", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TransactionsFinancières_RapportsJournalier_RapportJournalierId",
+                        column: x => x.RapportJournalierId,
+                        principalTable: "RapportsJournalier",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
                 name: "RoleClaims",
                 columns: table => new
                 {
@@ -471,48 +511,6 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CodeActivations",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ActivationCodeReference = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ActivationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ExpirationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ActivationCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    BusinessSector = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ProductId = table.Column<int>(type: "int", nullable: false),
-                    ProductReference = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ClientRef = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    MaxUsersAllowed = table.Column<int>(type: "int", nullable: false),
-                    MaxDevicesAllowed = table.Column<int>(type: "int", nullable: false),
-                    Type = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
-                    SubscriptionType = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    IsRecurring = table.Column<bool>(type: "bit", nullable: true),
-                    IsActive = table.Column<bool>(type: "bit", nullable: true),
-                    PaymentMethod = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    RenewalDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    RenewalAttempts = table.Column<int>(type: "int", nullable: true),
-                    CancelledDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DossierId = table.Column<int>(type: "int", nullable: true),
-                    LicenceType = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Licence_IsActive = table.Column<bool>(type: "bit", nullable: true),
-                    ActivationAttempts = table.Column<int>(type: "int", nullable: true),
-                    ActivatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    DeviceId = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Region = table.Column<string>(type: "nvarchar(max)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_CodeActivations", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_CodeActivations_Dossiers_DossierId",
-                        column: x => x.DossierId,
-                        principalTable: "Dossiers",
-                        principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Impayes",
                 columns: table => new
                 {
@@ -544,6 +542,62 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                         name: "FK_Impayes_Echeances_EcheanceId",
                         column: x => x.EcheanceId,
                         principalTable: "Echeances",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CodeActivations",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ActivationCodeReference = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ActivationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    ExpirationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    ActivationCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    BusinessSector = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ProductId = table.Column<int>(type: "int", nullable: false),
+                    ProductReference = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ClientRef = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    AssignedToEmail = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    AssignedToPhone = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    MaxUsersAllowed = table.Column<int>(type: "int", nullable: false),
+                    MaxDevicesAllowed = table.Column<int>(type: "int", nullable: false),
+                    Type = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
+                    SubscriptionType = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    IsRecurring = table.Column<bool>(type: "bit", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: true),
+                    PaymentMethod = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    RenewalDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RenewalAttempts = table.Column<int>(type: "int", nullable: true),
+                    CancelledDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    UserId = table.Column<int>(type: "int", nullable: true),
+                    DossierId = table.Column<int>(type: "int", nullable: true),
+                    LicenceType = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Licence_IsActive = table.Column<bool>(type: "bit", nullable: true),
+                    ActivationAttempts = table.Column<int>(type: "int", nullable: true),
+                    ActivatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    DeviceId = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Region = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Licence_UserId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CodeActivations", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CodeActivations_Dossiers_DossierId",
+                        column: x => x.DossierId,
+                        principalTable: "Dossiers",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_CodeActivations_Users_Licence_UserId",
+                        column: x => x.Licence_UserId,
+                        principalTable: "Users",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_CodeActivations_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Users",
                         principalColumn: "Id");
                 });
 
@@ -730,10 +784,51 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "ActivationDevices",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CodeActivationId = table.Column<int>(type: "int", nullable: false),
+                    DeviceId = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    DeviceName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    OS = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    AppVersion = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    ActivationDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    LastUsage = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ActivationDevices", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ActivationDevices_CodeActivations_CodeActivationId",
+                        column: x => x.CodeActivationId,
+                        principalTable: "CodeActivations",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ActivationDevices_CodeActivationId",
+                table: "ActivationDevices",
+                column: "CodeActivationId");
+
             migrationBuilder.CreateIndex(
                 name: "IX_CodeActivations_DossierId",
                 table: "CodeActivations",
                 column: "DossierId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CodeActivations_Licence_UserId",
+                table: "CodeActivations",
+                column: "Licence_UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CodeActivations_UserId",
+                table: "CodeActivations",
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Dossiers_PortefeuilleId",
@@ -790,6 +885,11 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                 filter: "[NormalizedName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_TransactionsFinancières_RapportJournalierId",
+                table: "TransactionsFinancières",
+                column: "RapportJournalierId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_UserClaims_UserId",
                 table: "UserClaims",
                 column: "UserId");
@@ -841,13 +941,13 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "ActivationDevices");
+
+            migrationBuilder.DropTable(
                 name: "BonDeLivraisons");
 
             migrationBuilder.DropTable(
                 name: "BonDeSorties");
-
-            migrationBuilder.DropTable(
-                name: "CodeActivations");
 
             migrationBuilder.DropTable(
                 name: "Commandes");
@@ -901,6 +1001,9 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                 name: "Transactions");
 
             migrationBuilder.DropTable(
+                name: "TransactionsFinancières");
+
+            migrationBuilder.DropTable(
                 name: "UserClaims");
 
             migrationBuilder.DropTable(
@@ -919,7 +1022,7 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                 name: "UserTokens");
 
             migrationBuilder.DropTable(
-                name: "Dossiers");
+                name: "CodeActivations");
 
             migrationBuilder.DropTable(
                 name: "Echeances");
@@ -928,7 +1031,13 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                 name: "RolePolicies");
 
             migrationBuilder.DropTable(
+                name: "RapportsJournalier");
+
+            migrationBuilder.DropTable(
                 name: "Groups");
+
+            migrationBuilder.DropTable(
+                name: "Dossiers");
 
             migrationBuilder.DropTable(
                 name: "Users");

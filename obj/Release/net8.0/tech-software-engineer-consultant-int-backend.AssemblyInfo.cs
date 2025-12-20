@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("tech-software-engineer-consultant-int-backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ca2c8a4231031bc435174dc1a67a92d667798b1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c0b6061466266d1e8b155b948275ca8329f265f")]
 [assembly: System.Reflection.AssemblyProductAttribute("tech-software-engineer-consultant-int-backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("tech-software-engineer-consultant-int-backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -59,7 +59,7 @@ public static class SeedData
                         UserName = "ahmed",
                         NormalizedUserName = "AHMED",
                         Email = "fnaiech.ahmed1@gmail.com",
-                        NormalizedEmail = "fnaiech.ahmed1@gmail.com",
+                        NormalizedEmail = "FNAIECH.AHMED1@GMAIL.COM",
                         EmailConfirmed = true,
                         PasswordHash = new PasswordHasher<User>().HashPassword(null, "Admin@123"),
                         SecurityStamp = Guid.NewGuid().ToString(),
@@ -67,6 +67,24 @@ public static class SeedData
                         LastName = "Fn",
                         RoleId = adminRole.Id,
                         Mobile = "52172703",
+                        IsEnabled = true,
+                        /*Ref = userService.GenerateNextRef() // Utilisation de la méthode pour générer Ref*/
+                        Ref = await userService.GenerateNextRef()
+                    },
+
+                    new User
+                    {
+                        UserName = "linoliva-admin1",
+                        NormalizedUserName = "linoliva-admin1",
+                        Email = "linoliva25@gmail.com",
+                        NormalizedEmail = "LINOLIVA25@gmail.com",
+                        EmailConfirmed = true,
+                        PasswordHash = new PasswordHasher<User>().HashPassword(null, "linoliva123"),
+                        SecurityStamp = Guid.NewGuid().ToString(),
+                        FirstName = "linoliva",
+                        LastName = "Ln",
+                        RoleId = adminRole.Id,
+                        Mobile = "22589195",
                         IsEnabled = true,
                         /*Ref = userService.GenerateNextRef() // Utilisation de la méthode pour générer Ref*/
                         Ref = await userService.GenerateNextRef()
@@ -101,9 +119,11 @@ public static class SeedData
             if (!context.UserRoles.Any())
             {
                 var adminUser = await userManager.FindByNameAsync("ahmed");
+                var admin2User = await userManager.FindByNameAsync("linoliva-admin1");
                 var regularUser = await userManager.FindByNameAsync("user");
 
                 var adminRole = await roleManager.FindByNameAsync("admin");
+                var admin2Role = await roleManager.FindByNameAsync("admin");
                 var userRole = await roleManager.FindByNameAsync("user");
 
                 var userRoles = new[]
@@ -112,6 +132,11 @@ public static class SeedData
                     {
                         UserId = adminUser.Id,
                         RoleId = adminRole.Id
+                    },
+                    new UserRole
+                    {
+                        UserId = admin2User.Id,
+                        RoleId = admin2Role.Id
                     },
                     new UserRole
                     {

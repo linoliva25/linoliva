@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Ce fichier est utilisé par le processus de publication/package de votre projet web. Vous pouvez personnaliser le comportement de ce processus
+en modifiant ce fichier MSBuild. Pour en savoir plus à ce sujet, visitez https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <History>False|2025-12-19T15:32:41.7317118Z||;False|2025-12-19T16:21:38.3667544+01:00||;False|2025-12-19T16:00:46.2258403+01:00||;False|2025-12-19T14:49:00.5192862+01:00||;False|2025-12-19T13:48:31.4955400+01:00||;False|2025-12-19T13:43:53.5418717+01:00||;False|2025-12-19T13:38:00.2343299+01:00||;False|2025-12-18T16:59:15.8975340+01:00||;False|2025-12-18T16:35:27.9680195+01:00||;False|2025-12-18T15:06:49.2642514+01:00||;False|2025-12-18T14:36:51.5534516+01:00||;False|2025-12-18T14:32:53.0038567+01:00||;False|2025-12-18T13:39:45.7566252+01:00||;False|2025-12-18T13:32:44.5890876+01:00||;False|2025-12-18T13:13:48.6961272+01:00||;False|2025-12-18T13:10:53.7653014+01:00||;False|2025-12-18T13:01:02.7622946+01:00||;False|2025-12-18T12:51:27.5854376+01:00||;False|2025-12-18T12:30:41.0339012+01:00||;False|2025-12-18T12:12:17.1144002+01:00||;False|2025-12-18T11:48:52.2047763+01:00||;False|2025-12-18T11:43:15.4659819+01:00||;False|2025-12-18T11:36:52.2574553+01:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

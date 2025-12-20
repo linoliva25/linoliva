@@ -1,12 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "8jEVm+GPzQuaWmoDa+cHzb4AOhKqPda/AFPIzgScI3E=",
-  "Source": "tech-software-engineer-consultant-int-backend",
-  "BasePath": "_content/tech-software-engineer-consultant-int-backend",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": [],
-  "Endpoints": []
-}
+{"Version":1,"Hash":"FMT1dd44+w74Y3JAWN+6Jnf697kS4Gw5AkKPxN9mzyA=","Source":"tech-software-engineer-consultant-int-backend","BasePath":"/","Mode":"Root","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

@@ -12,8 +12,8 @@ using tech_software_engineer_consultant_int_backend.Models;
 namespace tech_software_engineer_consultant_int_backend.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20251112083003_actif-product")]
-    partial class actifproduct
+    [Migration("20251219134151_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -135,6 +135,53 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                     b.ToTable("UserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.ActivationDevice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ActivationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("AppVersion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("CodeActivationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DeviceId")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("DeviceName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("LastUsage")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("OS")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CodeActivationId");
+
+                    b.ToTable("ActivationDevices", (string)null);
+                });
+
             modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.BonDeLivraison", b =>
                 {
                     b.Property<int>("Id")
@@ -242,6 +289,12 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
 
                     b.Property<DateTime?>("ActivationDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("AssignedToEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("AssignedToPhone")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("BusinessSector")
                         .IsRequired()
@@ -822,6 +875,22 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                     b.ToTable("Rapports");
                 });
 
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.RapportJournalier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RapportsJournalier");
+                });
+
             modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -923,6 +992,37 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                     b.HasKey("Name");
 
                     b.ToTable("Sequences");
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.TransactionFinancière", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateTransaction")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("nvarchar(21)");
+
+                    b.Property<decimal>("Montant")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("RapportJournalierId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TransactionsFinancières");
+
+                    b.HasDiscriminator<string>("Discriminator").HasValue("TransactionFinancière");
+
+                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Transactions", b =>
@@ -1209,7 +1309,12 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
                     b.HasIndex("DossierId");
+
+                    b.HasIndex("UserId");
 
                     b.HasDiscriminator().HasValue("Abonnement");
                 });
@@ -1240,13 +1345,55 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasIndex("UserId");
+
                     b.ToTable("CodeActivations", t =>
                         {
                             t.Property("IsActive")
                                 .HasColumnName("Licence_IsActive");
+
+                            t.Property("UserId")
+                                .HasColumnName("Licence_UserId");
                         });
 
                     b.HasDiscriminator().HasValue("Licence");
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Depense", b =>
+                {
+                    b.HasBaseType("tech_software_engineer_consultant_int_backend.Models.TransactionFinancière");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasIndex("RapportJournalierId");
+
+                    b.HasDiscriminator().HasValue("Depense");
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Recette", b =>
+                {
+                    b.HasBaseType("tech_software_engineer_consultant_int_backend.Models.TransactionFinancière");
+
+                    b.Property<int>("PosteRecetteId")
+                        .HasColumnType("int");
+
+                    b.HasIndex("RapportJournalierId");
+
+                    b.HasDiscriminator().HasValue("Recette");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -1283,6 +1430,17 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.ActivationDevice", b =>
+                {
+                    b.HasOne("tech_software_engineer_consultant_int_backend.Models.CodeActivation", "CodeActivation")
+                        .WithMany("ActivationDevices")
+                        .HasForeignKey("CodeActivationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CodeActivation");
                 });
 
             modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Dossier", b =>
@@ -1430,6 +1588,44 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                     b.HasOne("tech_software_engineer_consultant_int_backend.Models.Dossier", null)
                         .WithMany("ListeAbonnements")
                         .HasForeignKey("DossierId");
+
+                    b.HasOne("tech_software_engineer_consultant_int_backend.Models.User", "User")
+                        .WithMany("Abonnements")
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Licence", b =>
+                {
+                    b.HasOne("tech_software_engineer_consultant_int_backend.Models.User", "User")
+                        .WithMany("Licences")
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Depense", b =>
+                {
+                    b.HasOne("tech_software_engineer_consultant_int_backend.Models.RapportJournalier", "RapportJournalier")
+                        .WithMany("Depenses")
+                        .HasForeignKey("RapportJournalierId");
+
+                    b.Navigation("RapportJournalier");
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Recette", b =>
+                {
+                    b.HasOne("tech_software_engineer_consultant_int_backend.Models.RapportJournalier", "RapportJournalier")
+                        .WithMany("Recettes")
+                        .HasForeignKey("RapportJournalierId");
+
+                    b.Navigation("RapportJournalier");
+                });
+
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.CodeActivation", b =>
+                {
+                    b.Navigation("ActivationDevices");
                 });
 
             modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Dossier", b =>
@@ -1460,6 +1656,13 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
                     b.Navigation("UserPortefeuilleAssociations");
                 });
 
+            modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.RapportJournalier", b =>
+                {
+                    b.Navigation("Depenses");
+
+                    b.Navigation("Recettes");
+                });
+
             modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.Role", b =>
                 {
                     b.Navigation("RolePolicyRoles");
@@ -1474,6 +1677,10 @@ namespace tech_software_engineer_consultant_int_backend.Migrations
 
             modelBuilder.Entity("tech_software_engineer_consultant_int_backend.Models.User", b =>
                 {
+                    b.Navigation("Abonnements");
+
+                    b.Navigation("Licences");
+
                     b.Navigation("ListeNotifications");
 
                     b.Navigation("ListeUserPortefeuilles");
